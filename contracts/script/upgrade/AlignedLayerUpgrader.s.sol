@@ -5,6 +5,7 @@ import {Script} from "forge-std/Script.sol";
 import "eigenlayer-contracts/src/contracts/core/AVSDirectory.sol";
 import {RegistryCoordinator} from "eigenlayer-middleware/RegistryCoordinator.sol";
 import {StakeRegistry} from "eigenlayer-middleware/StakeRegistry.sol";
+import {IRewardsCoordinator} from "eigenlayer-contracts/src/contracts/interfaces/IRewardsCoordinator.sol";
 import {AlignedLayerServiceManager} from "src/core/AlignedLayerServiceManager.sol";
 import "@openzeppelin/contracts/proxy/transparent/ProxyAdmin.sol";
 import "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol";
@@ -51,10 +52,18 @@ contract AlignedLayerUpgrader is Script {
             )
         );
 
+        IRewardsCoordinator rewardsCoordinator = IRewardsCoordinator(
+            stdJson.readAddress(
+                eigen_deployment_file,
+                ".addresses.rewardsCoordinator"
+            )
+        );
+
         vm.startBroadcast();
 
         AlignedLayerServiceManager alignedLayerServiceManagerImplementation = new AlignedLayerServiceManager(
                 avsDirectory,
+                rewardsCoordinator,
                 registryCoordinator,
                 stakeRegistry
             );
