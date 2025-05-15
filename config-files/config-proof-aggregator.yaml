@@ -6,5 +6,5 @@ max_proofs_in_queue: 1000
 last_aggregated_block_filepath: config-files/proof-aggregator.last_aggregated_block.json
 
 ecdsa:
-    private_key_store_path: "config-files/anvil.proof-aggregator.ecdsa.key.json"
-    private_key_store_password: ""
+  private_key_store_path: "config-files/anvil.proof-aggregator.ecdsa.key.json"
+  private_key_store_password: ""
